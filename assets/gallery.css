@@ -1,0 +1,179 @@
+/* =====================================================================
+   TROPHY ROOM + INSPECT VIEWER  (achievements page only)
+   ===================================================================== */
+[data-tier="gold"]{--tier:#FFC531;--glow:255,197,49}
+[data-tier="silver"]{--tier:#C7D0E0;--glow:199,208,225}
+[data-tier="bronze"]{--tier:#D9955B;--glow:217,149,91}
+[data-tier="rare"]{--tier:#E8412B;--glow:232,65,43}
+
+/* ---------- XP bar ---------- */
+.xp{display:flex;align-items:center;gap:14px 18px;flex-wrap:wrap;margin:0 0 30px}
+.xp .lvl{font:400 20px var(--disp);text-transform:uppercase}
+.xp .bar{position:relative;flex:1;min-width:200px;height:24px;border:var(--bw) solid var(--ink);background:#fff;border-radius:999px;overflow:hidden}
+.xp .bar i{position:absolute;left:0;top:0;bottom:0;width:var(--p,0%);background:repeating-linear-gradient(135deg,var(--red) 0 10px,var(--red-d) 10px 20px);transition:width .9s var(--ease)}
+.xp small{font:700 12px var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
+
+/* ---------- editor tools (only with ?edit) ---------- */
+.tools{display:flex;justify-content:space-between;align-items:center;gap:18px 24px;flex-wrap:wrap;padding:20px 24px;margin-bottom:30px;background:var(--yellow)}
+.tools b{font:400 17px var(--disp);text-transform:uppercase}
+.tools p{margin:4px 0 0;font-size:14px;max-width:520px;color:var(--ink)}
+.tools::before{display:none}
+
+/* ---------- picture cards ---------- */
+.trophies{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:34px 30px;perspective:1000px}
+.tcard{position:relative;display:block;width:100%;padding:0;border:0;background:none;text-align:left;color:var(--ink);cursor:pointer;font:inherit}
+.tcard .tc{position:relative;display:block;aspect-ratio:3/4;border:var(--bw) solid var(--ink);background:var(--paper2);overflow:hidden;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s var(--ease),box-shadow .25s}
+.tcard:hover .tc,.tcard:focus-visible .tc{box-shadow:0 0 0 5px var(--tier),0 22px 36px rgba(20,17,15,.32)}
+.tcard img{width:100%;height:100%;object-fit:cover}
+.foil,.glare,.vw-foil,.vw-glare{position:absolute;inset:0;pointer-events:none}
+.foil,.vw-foil{mix-blend-mode:color-dodge;background:linear-gradient(115deg,transparent 22%,rgba(255,60,140,.75) 36%,rgba(255,210,60,.75) 44%,rgba(60,255,200,.75) 52%,rgba(60,130,255,.75) 60%,transparent 74%);background-size:260% 260%;background-position:calc(var(--mx,50)*1%) calc(var(--my,50)*1%)}
+.foil{opacity:0;transition:opacity .25s}
+.tcard:hover .foil,.tcard:focus-visible .foil{opacity:.5}
+.glare,.vw-glare{background:radial-gradient(circle at calc(var(--mx,50)*1%) calc(var(--my,50)*1%),rgba(255,255,255,.55),rgba(255,255,255,0) 45%);mix-blend-mode:overlay;opacity:0;transition:opacity .25s}
+.tcard:hover .glare,.tcard:focus-visible .glare{opacity:1}
+.tcard .tier{position:absolute;top:10px;left:10px;z-index:2;padding:3px 10px;background:var(--tier);color:var(--ink);border:2px solid var(--ink);font:700 11px var(--body);letter-spacing:.16em;text-transform:uppercase}
+.tcard .nm{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:26px 12px 10px;background:linear-gradient(transparent,rgba(20,17,15,.92));color:#fff}
+.tcard .nm b{display:block;font:400 17px/1.1 var(--disp);text-transform:uppercase}
+.tcard .nm small{display:block;margin-top:3px;font-size:12px;color:#ddd3c0}
+.tcard .view{position:absolute;right:10px;top:10px;z-index:2;width:34px;height:34px;display:grid;place-items:center;background:var(--paper);border:2px solid var(--ink);border-radius:50%;font-size:16px;opacity:0;transform:scale(.7);transition:opacity .2s,transform .2s var(--ease)}
+.tcard:hover .view,.tcard:focus-visible .view{opacity:1;transform:none}
+.tcard.broken img{display:none}
+.tcard.broken .tc{background:var(--paper2) radial-gradient(rgba(20,17,15,.25) 1.4px,transparent 1.9px) 0 0/8px 8px}
+
+/* locked slots */
+.tcard.locked{cursor:default}
+.tcard.locked .tc{display:grid;place-content:center;justify-items:center;gap:6px;padding:16px;text-align:center;border-style:dashed;background:var(--paper2) radial-gradient(rgba(20,17,15,.28) 1.4px,transparent 1.9px) 0 0/8px 8px;transform:none}
+.tcard.locked:hover .tc{box-shadow:none}
+.tcard.locked svg.i{font-size:44px;color:var(--ink2);margin-bottom:6px}
+.tcard.locked b{font:400 18px/1.1 var(--disp);text-transform:uppercase}
+.tcard.locked small{font-size:12px;color:var(--ink2);max-width:15em}
+.tcard.locked .lk{font:700 11px var(--body);letter-spacing:.2em;text-transform:uppercase;color:var(--ink2)}
+.tcard.locked.add{cursor:pointer}
+.tcard.locked.add:hover .tc,.tcard.locked.add:focus-visible .tc{border-style:solid;box-shadow:0 0 0 5px var(--tier)}
+.tcard.locked .cap{margin-top:8px}
+
+/* ---------- the inspect viewer ---------- */
+dialog.viewer{position:fixed;inset:0;margin:0;padding:0;width:100%;height:100%;max-width:none;max-height:none;border:0;background:transparent;color:#fff;overflow:hidden}
+dialog.viewer:not([open]){display:none}
+dialog.viewer::backdrop{background:radial-gradient(120% 90% at 50% 35%,#2d2722 0%,#14110F 62%,#0a0807 100%)}
+.vw-fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.vw-flash{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 46%,rgba(255,236,170,.9) 0,rgba(255,197,49,.25) 28%,rgba(255,197,49,0) 52%);opacity:0}
+.vw-flash.go{animation:vwFlash .6s ease-out}
+@keyframes vwFlash{0%{opacity:.7;transform:scale(.6)}100%{opacity:0;transform:scale(1.15)}}
+.vw-banner{position:absolute;top:16px;left:50%;translate:-50% 0;z-index:6;display:flex;align-items:center;gap:12px;padding:8px 22px 8px 8px;background:var(--ink);border:3px solid var(--yellow);border-radius:999px;max-width:calc(100% - 150px);animation:vwBanner 3.8s var(--ease) both}
+.vw-banner[hidden]{display:none}
+.vw-banner .bi{flex:none;width:42px;height:42px;border-radius:50%;background:var(--yellow);color:var(--ink);display:grid;place-items:center;font-size:22px}
+.vw-banner small{display:block;font:700 10px var(--body);letter-spacing:.2em;text-transform:uppercase;color:var(--yellow)}
+.vw-banner b{display:block;font:400 15px/1.1 var(--disp);text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@keyframes vwBanner{0%{transform:translateY(-160%);opacity:0}10%{transform:none;opacity:1}84%{transform:none;opacity:1}100%{transform:translateY(-160%);opacity:0}}
+.vw-top{position:absolute;top:14px;right:14px;z-index:7;display:flex;gap:10px}
+.vw-btn{width:46px;height:46px;border-radius:50%;border:var(--bw) solid var(--ink);background:var(--yellow);color:var(--ink);display:grid;place-items:center;padding:0;font-size:22px;line-height:1}
+.vw-btn:hover{background:#fff}
+.vw-btn[aria-pressed="false"]{background:var(--paper2);color:var(--ink2)}
+.vw-stage{position:absolute;inset:0;display:grid;place-items:center;perspective:1200px;touch-action:none;padding:62px 0 96px}
+.vw-pop{transform-style:preserve-3d}
+.vw-pop.enter{animation:vwPull .85s var(--ease) backwards}
+@keyframes vwPull{0%{opacity:0;transform:translateY(90px) rotateY(480deg) scale(.25)}55%{opacity:1}100%{opacity:1;transform:none}}
+.vw-card{position:relative;--ar:.75;width:300px;aspect-ratio:var(--ar);transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(var(--sc,1));outline:0;cursor:zoom-in;will-change:transform}
+.vw-card.zoomed{cursor:zoom-out}
+.vw-card:focus-visible .vw-face{outline:3px solid #fff;outline-offset:6px}
+.vw-face{position:absolute;inset:0;overflow:hidden;border-radius:14px;background:#000;border:4px solid var(--tier);box-shadow:0 0 0 3px var(--ink),0 0 44px rgba(var(--glow),.55),0 34px 60px rgba(0,0,0,.6)}
+.vw-face img{width:100%;height:100%;object-fit:cover;transform:scale(var(--z,1)) translate(var(--px,0%),var(--py,0%));transform-origin:50% 50%;user-select:none;-webkit-user-drag:none}
+.vw-foil{opacity:calc(.3 + var(--hyp,0)*.7);filter:saturate(1.5) contrast(1.15)}
+.vw-foil::after{content:"";position:absolute;inset:0;background:radial-gradient(rgba(255,255,255,.6) 1px,transparent 1.6px) 0 0/6px 6px;mix-blend-mode:overlay;opacity:.7}
+.vw-glare{opacity:calc(.35 + var(--hyp,0)*.65)}
+.vw-badge{position:absolute;top:-18px;left:-18px;z-index:3;transform:translateZ(90px) rotate(-9deg);padding:6px 14px;background:var(--tier);color:var(--ink);border:3px solid var(--ink);font:400 14px var(--disp);letter-spacing:.06em;text-transform:uppercase;box-shadow:0 8px 18px rgba(0,0,0,.45)}
+.vw-plate{position:absolute;left:4%;right:4%;top:calc(100% - 26px);z-index:3;transform:translateZ(70px);padding:10px 16px 12px;background:var(--paper);color:var(--ink);border:3px solid var(--ink);box-shadow:5px 5px 0 var(--tier),0 16px 24px rgba(0,0,0,.4)}
+.vw-plate h3{font:400 clamp(16px,2.4vw,22px)/1.1 var(--disp);text-transform:uppercase}
+.vw-plate p{margin:4px 0 0;font-size:14px;line-height:1.35;color:var(--ink2)}
+.vw-plate p:empty{display:none}
+.vw-plate small{display:block;margin-top:6px;font:700 11px var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--red-d)}
+.vw-plate small:empty{display:none}
+.vw-nav{position:absolute;top:50%;z-index:6;width:54px;height:54px;margin-top:-27px;border-radius:50%;border:var(--bw) solid var(--ink);background:var(--paper);color:var(--ink);display:grid;place-items:center;padding:0;font-size:24px;transition:background .15s,transform .15s var(--ease)}
+.vw-nav:hover{background:var(--yellow);transform:scale(1.08)}
+.vw-prev{left:clamp(10px,3vw,40px)}.vw-next{right:clamp(10px,3vw,40px)}
+.vw-nav[hidden]{display:none}
+.vw-hint{position:absolute;left:0;right:0;bottom:12px;z-index:5;margin:0;text-align:center;font:700 12px var(--body);letter-spacing:.14em;text-transform:uppercase;color:rgba(243,235,220,.7);pointer-events:none}
+.vw-hint .t{display:none}
+@media(hover:none){.vw-hint .d{display:none}.vw-hint .t{display:inline}}
+.vw-edit{position:absolute;left:14px;bottom:44px;z-index:7;width:min(320px,calc(100% - 28px));display:grid;gap:8px;padding:14px;background:var(--paper);color:var(--ink);border:var(--bw) solid var(--ink)}
+.vw-edit[hidden]{display:none}
+.vw-edit label{margin:0;font:700 11px var(--body);letter-spacing:.14em;text-transform:uppercase}
+.vw-edit input,.vw-edit select{width:100%;padding:8px 10px;border:2px solid var(--ink);border-radius:3px;background:#fff;color:var(--ink);font:inherit;font-size:14px}
+.vw-edit .row{display:flex;gap:8px;margin-top:2px}
+.vw-edit .btn{padding:9px 14px;font-size:12px;box-shadow:3px 3px 0 var(--ink)}
+
+/* ---------- responsive ---------- */
+@media(max-width:640px){
+  .trophies{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 18px}
+  .tcard .nm b{font-size:14px}.tcard .nm small{font-size:11px}
+  .tcard .tier{font-size:9px;padding:2px 7px;top:8px;left:8px}
+  .tcard.locked b{font-size:14px}.tcard.locked svg.i{font-size:34px}
+  .vw-nav{top:auto;bottom:62px;margin:0;width:48px;height:48px}
+  .vw-prev{left:14px}.vw-next{right:14px}
+  .vw-banner{max-width:calc(100% - 130px);padding-right:16px}
+  .vw-banner b{font-size:13px}
+  .vw-edit{bottom:116px}
+}
+@media(prefers-reduced-motion:reduce){
+  .vw-pop.enter,.vw-flash.go,.vw-banner{animation:none!important}
+  .vw-banner{opacity:1}
+}
+
+/* =====================================================================
+   RACE DAY theme overrides for the Trophy room + picture viewer
+   (loaded after gallery.css)
+   ===================================================================== */
+[data-tier="gold"]{--tier:#F5C518;--glow:245,197,24}
+[data-tier="silver"]{--tier:#CBD3DD;--glow:203,211,221}
+[data-tier="bronze"]{--tier:#CD7F4A;--glow:205,127,74}
+[data-tier="rare"]{--tier:#D5F31C;--glow:213,243,28}
+
+/* display type: italic heavy condensed */
+.xp .lvl,.tools b,.tcard .nm b,.tcard.locked b,.vw-badge,.vw-plate h3,.vw-banner b{font-style:italic;font-weight:900;letter-spacing:.02em}
+.xp .lvl{font-size:28px}
+.tools b{font-size:24px}
+.tcard .nm b{font-size:22px}
+.tcard.locked b{font-size:24px}
+.vw-plate h3{font-size:clamp(22px,3vw,30px)}
+.vw-badge{font-size:20px}
+.vw-banner b{font-size:19px}
+
+/* collection bar: slanted, track-coloured */
+.xp .bar{height:26px;border:0;background:#2a2e36;border-radius:0;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%)}
+.xp .bar i{background:repeating-linear-gradient(115deg,var(--track) 0 12px,var(--track-d) 12px 24px)}
+
+/* picture cards: sharp, with a cut corner and a tier-coloured edge */
+.tcard .tc{border:0;background:var(--ink);clip-path:polygon(0 0,calc(100% - 24px) 0,100% 24px,100% 100%,0 100%)}
+.tcard:hover .tc,.tcard:focus-visible .tc{box-shadow:none;outline:4px solid var(--tier);outline-offset:-4px}
+.tcard .tier{background:var(--tier);border:0;font-family:var(--data);font-weight:600}
+.tcard .view{background:var(--volt);border:0;border-radius:0;color:var(--ink)}
+.tcard.broken .tc{background:#20242b}
+.tcard.locked .tc{border:0;background:#fff radial-gradient(rgba(14,16,20,.16) 1.4px,transparent 1.9px) 0 0/9px 9px;box-shadow:inset 0 0 0 3px var(--ink)}
+.tcard.locked.add:hover .tc,.tcard.locked.add:focus-visible .tc{box-shadow:inset 0 0 0 4px var(--tier);outline:0}
+.tcard.locked svg.i{color:var(--ink)}
+.tcard.locked .lk{font-family:var(--data)}
+.tools{background:var(--volt);color:var(--ink);border-top:0}
+.tools::before{display:none}
+.tools .btn{background:var(--ink);color:#fff}.tools .btn.bp{background:var(--track)}
+
+/* the viewer */
+dialog.viewer::backdrop{background:radial-gradient(90% 70% at 50% 0%,#2f3540 0%,#14171d 55%,#0a0b0e 100%)}
+.vw-face{border-radius:6px;box-shadow:0 0 0 3px #0a0b0e,0 0 48px rgba(var(--glow),.55),0 34px 60px rgba(0,0,0,.65)}
+.vw-badge{border:0;color:var(--ink);box-shadow:0 8px 18px rgba(0,0,0,.5);clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%);padding:6px 20px}
+.vw-plate{border:0;border-left:8px solid var(--tier);box-shadow:0 16px 26px rgba(0,0,0,.5);background:#fff}
+.vw-plate p{font-size:15px}
+.vw-plate small{font-family:var(--data);font-weight:600;color:var(--track-d)}
+.vw-banner{background:var(--ink);border:0;border-radius:0;border-left:8px solid var(--volt);clip-path:polygon(0 0,100% 0,calc(100% - 14px) 100%,0 100%);padding:8px 28px 8px 10px}
+.vw-banner .bi{border-radius:0;background:var(--volt);clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%);width:48px}
+.vw-banner small{font-family:var(--data);font-weight:600;color:var(--volt)}
+.vw-btn{border:2px solid #4a4f59;background:rgba(14,16,20,.6);color:#fff}
+.vw-btn:hover{background:var(--volt);color:var(--ink);border-color:var(--volt)}
+.vw-btn[aria-pressed="false"]{background:transparent;color:#8d939e}
+.vw-nav{border:2px solid #4a4f59;background:rgba(14,16,20,.6);color:#fff}
+.vw-nav:hover{background:var(--volt);color:var(--ink);border-color:var(--volt)}
+.vw-hint{font-family:var(--data);font-weight:500;color:rgba(255,255,255,.6)}
+.vw-edit{border:0;border-top:6px solid var(--track);background:#fff}
+.vw-edit label{font-family:var(--data);font-weight:600}
+.vw-edit input,.vw-edit select{border:2px solid var(--ink);border-radius:0;background:var(--chalk)}
+.vw-edit .btn{box-shadow:none;padding:11px 18px;font-size:16px}

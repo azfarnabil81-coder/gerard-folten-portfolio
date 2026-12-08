@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="768" height="1024" viewBox="0 0 768 1024">
+  <rect width="768" height="1024" fill="#D5F31C"/>
+  <circle cx="384" cy="390" r="140" fill="#0E1014"/>
+  <path d="M104 1024c0-270 125-440 280-440s280 170 280 440z" fill="#0E1014"/>
+  <text x="384" y="190" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" letter-spacing="6" fill="#0E1014">PHOTO COMING SOON</text>
+  <text x="384" y="800" text-anchor="middle" font-family="Impact,Arial,sans-serif" font-style="italic" font-size="150" fill="#D5F31C">GF</text>
+</svg>

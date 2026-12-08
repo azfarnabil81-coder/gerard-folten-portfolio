@@ -1,0 +1,10 @@
+3D MODEL CREDITS (both are licensed CC BY 4.0, so these credits must stay on the site)
+
+Shoes: "NIKE Air Zoom Alphafly Next Mujer" by mtrtl
+  https://sketchfab.com/3d-models/nike-air-zoom-alphafly-next-mujer-9d110354fcd340348ea9123b69370285
+Shoe box: "Nike Shoe Box" by samplemem
+  https://sketchfab.com/3d-models/nike-shoe-box-6eb4190c3ca847c8853226c90d1ea37a
+
+Licence: Creative Commons Attribution 4.0  https://creativecommons.org/licenses/by/4.0/
+The box file here is a web-sized copy (textures reduced to 2048 px). The shoe file is unchanged.
+NIKE, Air Zoom and Alphafly are trademarks of Nike, Inc. This site is not affiliated with Nike.
