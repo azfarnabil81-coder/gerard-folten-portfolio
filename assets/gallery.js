@@ -12,8 +12,8 @@ var SLOTS=[
   {key:'b',tier:'gold',title:"Dean's List",tag:'Semester 2 · Accountancy'},
   {key:'c',tier:'bronze',title:'3rd Place',tag:'Larian PESKO 2026'},
   {key:'d',tier:'silver',title:'2nd Place',tag:'Fashion show · Accountancy'}];
-var TIER={gold:'Gold',silver:'Silver',bronze:'Bronze',rare:'Rare find'};
-var GLOW={gold:'255,197,49',silver:'199,208,225',bronze:'217,149,91',rare:'232,65,43'};
+var TIER={gold:'Gold',silver:'Silver',bronze:'Bronze',rare:'Rare find',photo:'Moment'};
+var GLOW={gold:'255,197,49',silver:'199,208,225',bronze:'217,149,91',rare:'232,65,43',photo:'229,80,42'};
 function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
 function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
 function icon(id){var s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('class','i');s.setAttribute('aria-hidden','true');var u=document.createElementNS('http://www.w3.org/2000/svg','use');u.setAttribute('href','#'+id);s.appendChild(u);return s}
@@ -22,7 +22,7 @@ function icon(id){var s=document.createElementNS('http://www.w3.org/2000/svg','s
 function loadLocal(){try{var a=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}}
 function saveLocal(a){try{localStorage.setItem(KEY,JSON.stringify(a));return true}catch(e){return false}}
 var loc=loadLocal();
-var pub=(window.AB_TROPHIES||[]).map(function(p,i){return{uid:'p'+i,src:p.src,title:p.title||'Picture',caption:p.caption||'',tier:TIER[p.tier]?p.tier:'rare',tag:p.tag||'',medal:p.medal||'',local:false}});
+var pub=(window.AB_TROPHIES||[]).map(function(p,i){return{uid:'p'+i,src:p.src,title:p.title||'Picture',caption:p.caption||'',tier:TIER[p.tier]?p.tier:'rare',tag:p.tag||'',medal:p.medal||'',video:p.video||'',local:false}});
 /* pictures saved into the photos folder with "Add image" */
 function disk(){var s=SITE.saved||{};return SLOTS.filter(function(sl){var u=s[sl.key];return u&&!pub.some(function(p){return p.src===u.split('?')[0]})}).map(function(sl){return{uid:'d'+sl.key,src:s[sl.key],title:sl.title,caption:'',tier:sl.tier,tag:sl.tag,medal:sl.key,local:false}})}
 function all(){return pub.concat(disk(),loc.map(function(p){return{uid:'l'+p.id,id:p.id,src:p.src,title:p.title||'Picture',caption:p.caption||'',tier:TIER[p.tier]?p.tier:'rare',tag:p.tag||'',medal:p.medal||'',local:true}}))}
@@ -31,7 +31,7 @@ var cells=[],view=[];
 function compose(){var a=all(),used={};
   cells=SLOTS.map(function(s){var p=null;for(var i=0;i<a.length;i++){if(a[i].medal===s.key&&!used[a[i].uid]){p=a[i];used[p.uid]=1;break}}return{slot:s,pic:p}});
   var rest=a.filter(function(p){return!used[p.uid]});
-  view=[];cells.forEach(function(c){if(c.pic)view.push(c.pic)});rest.forEach(function(p){view.push(p)});
+  view=[];cells.forEach(function(c){if(c.pic)view.push(c.pic)});rest.forEach(function(p){if(!p.video)view.push(p)});
   return rest}
 function indexOfUid(u){for(var i=0;i<view.length;i++)if(view[i].uid===u)return i;return 0}
 
@@ -49,6 +49,13 @@ function pictureCard(p){
   b.appendChild(tc);tiltCard(b,tc);
   b.addEventListener('click',function(){openViewer(indexOfUid(p.uid),b)});
   return b}
+/* a clip plays in place, with the normal video controls */
+function videoCard(p){
+  var d=el('div','tcard video');d.dataset.tier=p.tier;
+  var tc=el('span','tc'),v=document.createElement('video');v.controls=true;v.preload='none';v.playsInline=true;v.poster=p.src;v.src=p.video;v.setAttribute('aria-label','Video: '+p.title);
+  tc.appendChild(v);tc.appendChild(el('span','tier',TIER[p.tier]));d.appendChild(tc);
+  var nm=el('span','nm');nm.appendChild(el('b','',p.title));if(p.tag)nm.appendChild(el('small','',p.tag));d.appendChild(nm);
+  return d}
 var slotInput=null,pendingSlot=null;
 function lockedCard(s){
   var d=el('div','tcard locked');d.dataset.tier=s.tier;
@@ -64,7 +71,7 @@ function xp(n,extra){var bar=$('#xpBar'),txt=$('#xpTxt');if(!bar)return;
   txt.textContent=n+' / '+SLOTS.length+' achievements pictured'+(extra?' · +'+extra+' bonus':'')}
 function render(){var rest=compose(),n=0;grid.textContent='';
   cells.forEach(function(c){if(c.pic){grid.appendChild(pictureCard(c.pic));n++}else if(SET.showLocked||EDIT)grid.appendChild(lockedCard(c.slot))});
-  rest.forEach(function(p){grid.appendChild(pictureCard(p))});xp(n,rest.length)}
+  rest.forEach(function(p){grid.appendChild(p.video?videoCard(p):pictureCard(p))});xp(n,rest.length)}
 
 /* ---------- adding pictures (editor mode: achievements.html?edit) ---------- */
 function shrink(file,cb){var fr=new FileReader();fr.onerror=function(){cb(null)};fr.onload=function(){var im=new Image();im.onerror=function(){cb(null)};im.onload=function(){

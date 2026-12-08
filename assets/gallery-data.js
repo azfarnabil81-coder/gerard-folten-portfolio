@@ -12,8 +12,9 @@
      src      path to the picture file
      title    the big name on the card
      caption  one sentence under the title (optional)
-     tier     'gold', 'silver', 'bronze' or 'rare'  (the glow colour)
+     tier     'gold', 'silver', 'bronze', 'rare' or 'photo'  (the glow colour)
      tag      small line, for example the year and level
+     video    path to an MP4 clip (optional); src is then the still shown before it plays
      medal    which locked card this picture unlocks:
                 'a' = 3rd place, road relay, UiTM Sarawak
                 'b' = Dean's List, semester 2
@@ -31,20 +32,12 @@ window.AB_SETTINGS = {
 };
 
 window.AB_TROPHIES = [
-  // {
-  //   src: 'photos/achievements/road-relay.jpg',
-  //   title: '3rd Place',
-  //   caption: 'Road relay, UiTM Sarawak.',
-  //   tier: 'bronze',
-  //   tag: 'Road relay · UiTM Sarawak',
-  //   medal: 'a'
-  // },
-  // {
-  //   src: 'photos/achievements/deans-list.jpg',
-  //   title: "Dean's List",
-  //   caption: 'Semester 2, Faculty of Accountancy.',
-  //   tier: 'gold',
-  //   tag: 'Semester 2 · Accountancy',
-  //   medal: 'b'
-  // },
+  {"src":"photos/achievements/deans-list.jpg","title":"Dean's List","caption":"Dean's Award, Diploma in Accountancy, Faculty of Accountancy.","tier":"gold","tag":"Semester 2 · Accountancy","medal":"b"},
+  {"src":"photos/achievements/second-prize.jpg","title":"2nd Prize","caption":"Medal and prize hamper after a run.","tier":"silver","tag":"Running"},
+  {"src":"photos/achievements/unimas-fun-run.jpg","title":"Fun Run Trophy","caption":"Receiving a trophy on stage at a fun run at UNIMAS.","tier":"photo","tag":"UNIMAS · 23 May 2026"},
+  {"src":"photos/achievements/omsar-festival.jpg","title":"OMSAR Festival","caption":"With a medal at the OMSAR One Day Festival.","tier":"photo","tag":"UiTM Sarawak"},
+  {"src":"photos/achievements/colour-run.jpg","title":"Colour Rush Run","caption":"Covered in colour at the JKM Colour Rush Run.","tier":"photo","tag":"Fun run"},
+  {"src":"photos/achievements/lets-get-fit.jpg","title":"Let's Get Fit","caption":"Out on the course during Let's Get Fit.","tier":"photo","tag":"Student sports · 2025/2026"},
+  {"src":"photos/achievements/discipline-exco.jpg","title":"Discipline Exco","caption":"Exco, Jawatankuasa Perwakilan Kolej, Kolej Seri Mulu.","tier":"photo","tag":"Faculty of Accountancy"},
+  {"video":"photos/achievements/run-day.mp4","src":"photos/achievements/run-day.jpg","title":"Run Day","caption":"","tier":"photo","tag":"Video"},
 ];
