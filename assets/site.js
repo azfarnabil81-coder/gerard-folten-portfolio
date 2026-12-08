@@ -5,7 +5,8 @@
 /* SETTINGS
    PHONE: WhatsApp number with country code, digits only (for example '60123456789').
    While it is empty, the WhatsApp form, buttons and phone links stay hidden. */
-var PHONE='';
+var PHONE='60163667960';
+var PHONE_TEXT='+60 16-366 7960';   /* how the number is written on the page */
 /* Pictures: placeholders until a picture is added with an "Add image" button (or copied in with these names). */
 var IMG={main:'photos/placeholder-main.svg',casual:'photos/placeholder-casual.svg'};
 var REAL={main:'photos/gerard-main.jpg',casual:'photos/gerard-casual.jpg',
@@ -25,7 +26,7 @@ if(tel){
   $$('[data-no-phone]').forEach(function(e){e.hidden=true});
   $$('[data-tel]').forEach(function(e){e.href='tel:+'+tel});
   $$('[data-wa]').forEach(function(e){e.href='https://wa.me/'+tel});
-  $$('[data-phone-text]').forEach(function(e){e.textContent='+'+tel});
+  $$('[data-phone-text]').forEach(function(e){e.textContent=PHONE_TEXT||'+'+tel});
 }
 /* ---------- pictures: show whichever picture files exist in photos/ ---------- */
 var saved={};
